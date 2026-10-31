@@ -1,0 +1,5 @@
+package com.buildasset.equipment.exception;
+
+public class GlobalExceptionHandler {
+
+}

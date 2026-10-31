@@ -1,0 +1,5 @@
+package com.buildasset.rental.exception;
+
+public class GlobalExceptionHandler {
+
+}

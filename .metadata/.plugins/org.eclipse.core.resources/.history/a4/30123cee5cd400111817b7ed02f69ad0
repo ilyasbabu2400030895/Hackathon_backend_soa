@@ -1,0 +1,5 @@
+package com.buildasset.gateway.config;
+
+public class CorsConfig {
+
+}

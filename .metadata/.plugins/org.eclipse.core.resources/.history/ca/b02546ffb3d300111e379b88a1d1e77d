@@ -1,0 +1,80 @@
+package com.buildasset.contractor.service;
+
+import com.buildasset.contractor.entity.Contractor;
+import com.buildasset.contractor.repository.ContractorRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ContractorService {
+
+    private final ContractorRepository repository;
+    private final PasswordEncoder passwordEncoder;
+
+    public ContractorService(
+            ContractorRepository repository,
+            PasswordEncoder passwordEncoder) {
+
+        this.repository = repository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    // Create Contractor
+    public Contractor createContractor(Contractor contractor) {
+
+        // Check whether the email is already registered
+        if (repository.existsByEmail(contractor.getEmail())) {
+            throw new RuntimeException("Email already registered");
+        }
+
+        // Always assign CUSTOMER during public registration
+        contractor.setRole("CUSTOMER");
+
+        // Encrypt the password before saving
+        contractor.setPassword(
+            passwordEncoder.encode(contractor.getPassword())
+        );
+
+        // Save contractor to MySQL
+        return repository.save(contractor);
+    }
+    // Get all contractors
+    public List<Contractor> getAllContractors() {
+        return repository.findAll();
+    }
+
+    // Get contractor by ID
+    public Contractor getContractor(Long id) {
+
+        return repository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Contractor not found"));
+    }
+
+    // Update contractor
+    public Contractor updateContractor(
+            Long id,
+            Contractor updatedContractor) {
+
+        Contractor existing = getContractor(id);
+
+        existing.setName(updatedContractor.getName());
+        existing.setEmail(updatedContractor.getEmail());
+        existing.setPhone(updatedContractor.getPhone());
+        existing.setCompanyName(updatedContractor.getCompanyName());
+
+        return repository.save(existing);
+    }
+
+    // Delete contractor
+    public void deleteContractor(Long id) {
+
+        if (!repository.existsById(id)) {
+            throw new RuntimeException("Contractor not found");
+        }
+
+        repository.deleteById(id);
+    }
+}

@@ -1,0 +1,5 @@
+package com.buildasset.contractor.exception;
+
+public class GlobalExceptionHandler {
+
+}
