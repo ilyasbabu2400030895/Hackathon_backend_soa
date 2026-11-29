@@ -1,1 +1,10 @@
 /.metadata/
+
+# IDE files
+.metadata/
+.classpath
+.project
+.settings/
+
+# Build files
+target/
