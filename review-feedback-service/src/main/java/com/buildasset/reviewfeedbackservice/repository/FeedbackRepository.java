@@ -1,0 +1,26 @@
+
+package com.buildasset.reviewfeedbackservice.repository;
+
+import com.buildasset.reviewfeedbackservice.entity.Feedback;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface FeedbackRepository
+        extends JpaRepository<Feedback, Long> {
+
+    List<Feedback> findByEquipmentIdOrderByCreatedAtDesc(
+            Long equipmentId);
+
+    List<Feedback> findByContractorIdOrderByCreatedAtDesc(
+            Long contractorId);
+
+    Optional<Feedback> findByRentalIdAndContractorId(
+            Long rentalId,
+            Long contractorId);
+
+    boolean existsByRentalIdAndContractorId(
+            Long rentalId,
+            Long contractorId);
+}

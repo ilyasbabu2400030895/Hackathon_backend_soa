@@ -1,8 +1,10 @@
+
 package com.buildasset.contractor.security;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -12,23 +14,18 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    // Secret key used to sign and verify JWT tokens
-    private static final String SECRET =
-            "BuildAssetSuperSecretKeyForJwtAuthentication2026";
-
-    // Token validity: 1 hour
-    private static final long EXPIRATION_TIME =
-            1000 * 60 * 60;
-
     private final SecretKey key;
 
-    public JwtService() {
+    private static final long EXPIRATION_TIME =
+            1000 * 60 * 60; // 1 hour
+
+    public JwtService(@Value("${jwt.secret}") String secret) {
+
         key = Keys.hmacShaKeyFor(
-                SECRET.getBytes(StandardCharsets.UTF_8)
+                secret.getBytes(StandardCharsets.UTF_8)
         );
     }
 
-    // Generate JWT token with email and role
     public String generateToken(String email, String role) {
 
         return Jwts.builder()
@@ -45,7 +42,6 @@ public class JwtService {
                 .compact();
     }
 
-    // Extract email from JWT
     public String extractEmail(String token) {
 
         return Jwts.parser()
@@ -56,7 +52,6 @@ public class JwtService {
                 .getSubject();
     }
 
-    // Extract role from JWT
     public String extractRole(String token) {
 
         return Jwts.parser()
@@ -67,11 +62,9 @@ public class JwtService {
                 .get("role", String.class);
     }
 
-    // Validate JWT
     public boolean isTokenValid(String token) {
 
         try {
-
             Jwts.parser()
                     .verifyWith(key)
                     .build()
@@ -80,7 +73,6 @@ public class JwtService {
             return true;
 
         } catch (Exception e) {
-
             return false;
         }
     }
